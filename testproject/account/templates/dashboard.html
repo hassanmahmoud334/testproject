@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usage Dashboard - Cypienta API</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Usage Dashboard</h1>
+            <div class="user-info" id="userInfo">
+                {% if user_info.name %}
+                    <p><strong>User:</strong> {{ user_info.name }}</p>
+                    <p><strong>User ID:</strong> {{ user_info.user_id }}</p>
+                {% elif user_info.error %}
+                    <p class="error">⚠️ Error loading user info: {{ user_info.error }}</p>
+                {% else %}
+                    <p>Loading user info...</p>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- Controls Section -->
+        <section class="controls">
+            <div class="button-group">
+                <button id="simulateBtn" class="btn btn-primary">
+                    🎲 Simulate Usage
+                </button>
+                <span id="lastUsageStatus" class="status-message"></span>
+            </div>
+
+            <!-- Time Frame Selection -->
+            <div class="timeframe-selection">
+                <label for="timeframeSelect">Select Time Frame:</label>
+                <div class="button-group">
+                    <button class="timeframe-btn" data-timeframe="15m">Last 15m</button>
+                    <button class="timeframe-btn" data-timeframe="30m">Last 30m</button>
+                    <button class="timeframe-btn" data-timeframe="1h">Last 1h</button>
+                    <button class="timeframe-btn" data-timeframe="3h">Last 3h</button>
+                    <button class="timeframe-btn" data-timeframe="12h">Last 12h</button>
+                    <button class="timeframe-btn" data-timeframe="1d">Last 1d</button>
+                    <button class="timeframe-btn" data-timeframe="7d">Last 7d</button>
+                    <button class="timeframe-btn" data-timeframe="all">All Time</button>
+                </div>
+
+                <!-- Custom Date Range -->
+                <div class="custom-range">
+                    <label>Or select custom date range:</label>
+                    <div class="date-inputs">
+                        <input type="date" id="startDate" placeholder="Start Date">
+                        <span>to</span>
+                        <input type="date" id="endDate" placeholder="End Date">
+                        <button id="customDateBtn" class="btn btn-secondary">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section">
+            <h2>Usage Over Time</h2>
+            <div class="chart-container">
+                <canvas id="usageChart"></canvas>
+            </div>
+            <div id="chartMessage" class="info-message">Loading chart data...</div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <h3>Total Usage</h3>
+                <p id="totalUsage" class="stat-value">--</p>
+            </div>
+            <div class="stat-card">
+                <h3>Average Usage</h3>
+                <p id="avgUsage" class="stat-value">--</p>
+            </div>
+            <div class="stat-card">
+                <h3>Max Usage</h3>
+                <p id="maxUsage" class="stat-value">--</p>
+            </div>
+            <div class="stat-card">
+                <h3>Records Count</h3>
+                <p id="recordCount" class="stat-value">--</p>
+            </div>
+        </section>
+
+        <!-- Error Display -->
+        <div id="errorContainer" class="error-container"></div>
+    </div>
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>
